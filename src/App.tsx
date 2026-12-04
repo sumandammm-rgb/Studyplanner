@@ -42,6 +42,7 @@ function loadTasksFromStorage(): StudyTask[] {
             typeof (item as StudyTask).id === 'string' &&
             typeof (item as StudyTask).title === 'string' &&
             typeof (item as StudyTask).subject === 'string' &&
+            typeof (item as StudyTask).description === 'string' &&
             typeof (item as StudyTask).studyDate === 'string' &&
             typeof (item as StudyTask).completed === 'boolean' &&
             isValidPriority((item as StudyTask).priority)
@@ -154,7 +155,7 @@ export default function App() {
         !query ||
         task.title.toLowerCase().includes(query) ||
         task.subject.toLowerCase().includes(query) ||
-        task.description.toLowerCase().includes(query);
+        (task.description ?? '').toLowerCase().includes(query);
 
       return matchesFilter && matchesSearch;
     });

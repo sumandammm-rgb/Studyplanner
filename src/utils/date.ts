@@ -35,6 +35,9 @@ export function getRelativeDueHint(dateStr: string, completed: boolean): { label
   }
   const today = new Date(`${todayStr}T00:00:00`);
   const target = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(target.getTime())) {
+    return { label: dateStr, isOverdue: false };
+  }
   const diffDays = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
   if (diffDays < 0) {
     const overdueDays = Math.abs(diffDays);
