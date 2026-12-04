@@ -65,6 +65,21 @@ export function Navbar({ activeView, onSelectView, pendingCount }: NavbarProps) 
               <span className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-blue-600" aria-hidden="true" />
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelect(ActiveView.About)}
+            className={`relative shrink-0 whitespace-nowrap py-1.5 text-sm font-semibold transition-colors ${
+              activeView === ActiveView.About
+                ? 'text-blue-600'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            About
+            {activeView === ActiveView.About && (
+              <span className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-blue-600" aria-hidden="true" />
+            )}
+          </button>
         </nav>
 
         {/* Zone 3: Single Primary Action */}
@@ -126,6 +141,18 @@ export function Navbar({ activeView, onSelectView, pendingCount }: NavbarProps) 
               <span className="font-mono text-xs tabular-nums text-slate-500">
                 {pendingCount} pending
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelect(ActiveView.About)}
+              className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
+                activeView === ActiveView.About
+                  ? 'bg-blue-50 text-blue-700'
+                  : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <span>About</span>
             </button>
 
             <button

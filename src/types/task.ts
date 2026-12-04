@@ -15,6 +15,7 @@ export enum ActiveView {
   Dashboard = 'dashboard',
   Tasks = 'tasks',
   Add = 'add',
+  About = 'about',
 }
 
 export interface StudyTask {

@@ -4,7 +4,13 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Plus } from 'lucide-react';
+import {
+  CalendarDays,
+  ClipboardCheck,
+  ChartNoAxesColumnIncreasing,
+  Plus,
+  Zap,
+} from 'lucide-react';
 import { ConfirmModal } from './components/ConfirmModal';
 import { Dashboard } from './components/Dashboard';
 import { EditModal } from './components/EditModal';
@@ -290,6 +296,70 @@ export default function App() {
               onCancel={() => setActiveView(ActiveView.Tasks)}
               submitLabel="Add Task"
             />
+          </section>
+        )}
+
+        {activeView === ActiveView.About && (
+          <section
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+            aria-label="About This Project"
+          >
+            <div className="bg-blue-600 px-6 py-8 text-white sm:px-8 sm:py-9">
+              <p className="text-sm font-medium text-blue-100">Student Study Planner</p>
+              <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+                About This Project
+              </h1>
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <div className="max-w-3xl">
+                <h2 className="text-xl font-bold text-slate-900">Plan smarter. Study with purpose.</h2>
+                <p className="mt-3 text-base leading-7 text-slate-600">
+                  Studyplanner helps students organize their daily study tasks in one clear,
+                  easy-to-use workspace. It combines thoughtful scheduling with simple task
+                  management so you can stay focused, follow your plan, and make steady progress.
+                </p>
+              </div>
+
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                    <CalendarDays className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 font-bold text-slate-900">Study Scheduling</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Set study dates and keep coursework, readings, assignments, and exam reviews organized.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                    <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 font-bold text-slate-900">Task Management</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Add, edit, filter, prioritize, and complete tasks as your schedule changes.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                    <ChartNoAxesColumnIncreasing className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 font-bold text-slate-900">Progress Tracking</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Check pending and completed work through the dashboard and track overall momentum.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                    <Zap className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 font-bold text-slate-900">Better Productivity</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Turn busy days into manageable study plans and build consistent habits over time.
+                  </p>
+                </div>
+              </div>
+            </div>
           </section>
         )}
       </main>
