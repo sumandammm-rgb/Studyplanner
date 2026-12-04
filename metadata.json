@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow",
+  "description": "A modern, responsive college study planner with progress tracking, task filtering, full CRUD management, and automatic browser persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
